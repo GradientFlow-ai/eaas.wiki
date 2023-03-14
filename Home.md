@@ -1,3 +1,23 @@
 Welcome to the eaas wiki!
 
 Here are some notes on embeddings.
+
+## Basic definition
+
+Training a model (making an AI) means teaching it to do something: tell the difference between a dog and a cat, or tell a joke the way Bill Clinton would. Before the AI can do something in the world, it has to learn what the world looks like. 
+
+"What the world looks like" is an embedding, and we save it and reuse it.
+
+Under the hood, an embedding is a very large array of very large arrays of lots of numbers. `[[0.123, 0.345, 0.567....], ...]`
+
+We use the embedding to teach our models to do something else, or to train new models. And there is a really cool and completely different way to use embeddings - we use them to search stuff.
+
+Usually if you want to search (for instance) all your company's documents, you have to do full-text search, or else you enter them into a database by categories, basically you tag them, right? If you think of an embedding as a point in multi-dimensional space, you can search for similar documents by finding points close in space.
+
+That is a nifty new way to search unstructured data. In fact a lesser-known technique is to turn structure data (csv files, databases-type stuff) into an embedding and search it that way.
+
+## Embeddings as a Service
+
+Obviously building a pipeline to turn documents into embeddings and search them is not in most devs' skillset. The more stuff we manage for other people, the better.
+
+This whole idea is in the MLOps or "ML infra" category of business, basically.
