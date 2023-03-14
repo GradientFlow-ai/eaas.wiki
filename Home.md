@@ -18,6 +18,10 @@ That is a nifty new way to search unstructured data. In fact a lesser-known tech
 
 ## Embeddings as a Service
 
-Obviously building a pipeline to turn documents into embeddings and search them is not in most devs' skillset. The more stuff we manage for other people, the better.
+Obviously building a pipeline to turn documents into embeddings and search them is not what most dev want to do. The more stuff we manage for other people, the better.
 
-This whole idea is in the MLOps or "ML infra" category of business, basically.
+This whole idea is in the MLOps or "ML infra" category of business, basically. View this project as a way to learn more about what people want and where the market is going.
+
+## Our Work
+
+Fortunately there are prebuilt algorithms, APIs, and database for interacting with embeddings. So even though most devs don't want to mess with this stuff, in fact it's well within our skillset and does not require machine learning knowledge.
