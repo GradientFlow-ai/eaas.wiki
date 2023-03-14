@@ -16,6 +16,8 @@ Usually if you want to search (for instance) all your company's documents, you h
 
 That is a nifty new way to search unstructured data. In fact a lesser-known technique is to turn structure data (csv files, databases-type stuff) into an embedding and search it that way.
 
+It enables **semantic search**, where you take the vector for `king` and subtract the vector for `man` and the nearest embedding to that result will be the one for `queen`.
+
 ## Embeddings as a Service
 
 Obviously building a pipeline to turn documents into embeddings and search them is not what most dev want to do. The more stuff we manage for other people, the better.
