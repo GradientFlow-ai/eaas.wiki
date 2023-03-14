@@ -1,0 +1,104 @@
+![](https://twitter.com/vboykis/status/1619696786242940929)
+
+- Def and uses
+    - "Neural network embeddings are learned low-dimensional representations of discrete data as continuous vectors. These embeddings overcome the limitations of traditional encoding methods and can be used for purposes such as finding nearest neighbors, input into another model, and visualizations."
+    - They enable semantic search on unstructured data like video.
+        - recommendation system: content, personalized ecommerce search, ads, chatbots, drug discovery, protein search, etc
+        -  Protein structures, executable file hashes, and even human-readable code
+        - semi-structured is like Redis, Cassandra, or MongoDB. NoSQL (wide-column store or object-doc db or key-value store)
+        - finding semantic similarity is just linear algebra for euclidean distance
+        - you input a query vector, not a SQLL statement or data filter a la ElasticSearch
+        - ANN: approximate nearest neighbour search. a probabilistic process, trading off accuracy against performance. massive research area!
+    - Lookup as matrix multiplication
+    - Or you can make a dense vector, with a unique ID for each word. Buthowarbitrary.
+    - We can then map from basically a one-hot encoding vector to a dense vector, which is the embedding. Use as a lookup table.
+    - How do we learn them? Like any other parameter of the network!
+    - How does ChatGPT use embeddings?
+    - reduction is itself an embedding method: t-Distributed Stochastic Neighbor Embedding (TSNE)
+    - [[Uniform Manifold Approximation and Projection, UMAP,](https://github.com/lmcinnes/umap)](https://github.com/lmcinnes/umap) which is much faster and does support transform new data into the embedding space
+    - CLIP finds an embedding for images and text that will accurately place them next to each other
+    - Subtraction/addition. Learn the difference between coke and diet coke and you can do the same for other drinks.
+    - [[Good example of training an embedding](https://github.com/WillKoehrsen/wikipedia-data-science/blob/master/notebooks/Book%20Recommendation%20System.ipynb)](https://github.com/WillKoehrsen/wikipedia-data-science/blob/master/notebooks/Book%20Recommendation%20System.ipynb)
+- Types of embeddings
+    - One-hot vs learned embeddings
+    - one-hot is a simple embedding to vector of 0s and 1s. this gets too large and does not show similarity.
+    - For a vocabulary of 5 words, make 5 vectors of length 5, with 1 for each word and 0 for the others. For any sentence, turn those used words into 1. This is a sparse vector.
+    - PCA for linear structures
+    - Kernel PCA, similar to SVM, for non-linear features. Sensitive to noise
+    - Multi-dimensional scaling,MDS. Slow.
+    - Word2Vec. But any word has just one embedding.
+    - BERT: go-to transformer model, fine-tuned by human feedback
+    - ANNOY. Forest clusters.
+    - LSH. You hash points to judge distance by bucket location??
+    - FAISS uses HNSW
+- DB reqs
+    - I wonder whether they use TSNE vs UMAP
+    - Scalability and tunability
+        - how do differences in insert rate, query rate, and underlying hardware matter?
+        - Data model. Sharding aka shared nothing. Flexibility and scaling
+        - Multi-tenancy and data isolation
+        - Cloud-nativity
+        - Scale horizontally easily for lots of new data
+    - Querying and indexing. How we search. 
+        - This is compute-heavy, so we must think about hardware a lot
+        - Add new indices easily
+        - Indexing --> clusters, hence works with shards and architecture
+    - APIs and UI/admin console
+        - Support CRUD but more
+- Problems
+    - computationally heavy
+    - Hard to use for most devs
+- Similarity algorithms for search
+    - Tanimoto/Jaccard indices
+    - L2/Euclidean distance
+    - Inner Product. Orientation, not magnitude of the vectors. Requires normalizing the embedding.
+    - Mahalanobis distance. Used for skulls! multi-dimensional generalization, number of std P is from mean of D. basically Euclidean distance after transforming the data. unitless.
+    - Chemistry: superstructure, substructure
+    - Hamming
+- Indices
+    - Flat means we just brute-force the comparison to other vectors. No transformations, no training, no clustering.
+        - FLAT. O(n) I guess. No training.
+        - IVF_FLAT.
+        - idk Milvus makes it look like they are clustered
+    - ANN means we reduce one or both of vector size and search scope.
+        - LSH
+            - k-shingling. Looks like tokenization but within words.
+            - Sparse vectors via one-hot encoding.
+            - Minhash vector
+        - HNSW, RNSG. graph-based. Really one of and maybe the best.
+            - https://blog.vasnetsov.com/posts/categorical-hnsw-part-2/
+        - IVF_SQ8. Inverted File Index. Run a clustering algorithm. Map your search vector into the same space. Beware the edge problem.
+    - not seeing any cool stuff here? doesn't compress anything, not learning custom indexing?
+- Examples
+    - https://github.com/currentslab/awesome-vector-search
+    - Milvus. OS Nov 2019, quite recent.
+    - Towhee
+    - Pinecone
+    - Weavieate
+    - Vectara
+    - ES 8.0 has APIs for vector insertion and ANN search. 
+        - How does that work? Do you iterate over all the data and insert vectors? Do you have to re-index to find the embeddings?
+        - Yes it indexes as you put in. Maybe same way ES always indexes.
+        - Only uses HNSW, Hierarchical Navigable Small Worlds, and only L2/Euclidean distance
+    - Compare FAISS, ScaNN, and HNSW, which are just wrappers around ANN. They help with vector indices.
+- Comparisons
+    - [[excellent recent talk](https://haystackconf.com/files/slides/haystack2022/Dmitry-Haystack-Keynote.pdf)](https://haystackconf.com/files/slides/haystack2022/Dmitry-Haystack-Keynote.pdf)
+    - Pinecone doesn't have versioning. Embeddinghub does.
+    - Milvus focuses on nearest neighbor operations.
+    - Milvus has ETL if you use Towhee
+    - Does Milvus have GCP/Azure, and lists/JSON objects?
+    - How about versioning?
+    - Milvus has index algorithm visualizations with Feder and a GUI admintool caled Attu
+    - Pinecone has partial updates on vectors and metadata? and hybrid search.
+    - Milvus doesn't have partial updates or negative query vectors.
+- Other thoughts
+    - Shouldn't it be trivial to implement a search API?
+    - How do different similarity metrics affect semantic search?
+    - MLOps?
+        - We should have a consistent UI that works from exploration to deployment. Instead of blue-green, dev-prod envs, we should have test and prod. Basically, how do we move from an iPython notebook to full-scale deployment.
+        - We should be able to see how more data or a model update affects the whole process. And see updates propagate through the pipeline.
+        - Would love to have a staging ML env continuously running on say 5-10% of data, connected to a staging API/front-end env, and it could take in some fraction of new data to quickly update for online learning. Faster indexing.
+        - Could we enable like a Terraform?
+        - Seems like we need to support an ongoing lifecycle of new data and online learning, and also adding new embeddings to the database
+        - Versioning
+    - How about tailored vector search algorithms? Could this also help with hybrid search?
