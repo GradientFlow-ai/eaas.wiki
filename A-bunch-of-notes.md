@@ -100,5 +100,5 @@
         - Would love to have a staging ML env continuously running on say 5-10% of data, connected to a staging API/front-end env, and it could take in some fraction of new data to quickly update for online learning. Faster indexing.
         - Could we enable like a Terraform?
         - Seems like we need to support an ongoing lifecycle of new data and online learning, and also adding new embeddings to the database
-        - Versioning
+        - Versioning. Data Version Control! https://cml.dev/
     - How about tailored vector search algorithms? Could this also help with hybrid search?
