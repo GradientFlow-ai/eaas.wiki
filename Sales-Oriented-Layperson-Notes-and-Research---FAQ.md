@@ -8,6 +8,10 @@ AI model training goes something like this:
 3. Now that you have embeddings, your AI can intake the information and learn it.
 4. And now that your AI has learned the information, it can return it to you in a human-readable format.
 
+
 # Glossary and Definitions
+### What are embeddings?
+Embeddings are datasets (collections of information) that have been turned into numbers that machines can read and utilize. This allows AIs to be trained.
+
 ### What is machine learning?
 Machine learning is a particular methodology of AI that involves teaching an algorithm to perform tasks by showing it lots of examples rather than by providing a series of rigidly predefined steps. ([Source](https://www.grammarly.com/blog/how-grammarly-uses-ai/#:~:text=Machine%20learning%2C%20for%20example%2C%20is%20a%20particular%20methodology%20of%20AI%20that%20involves%20teaching%20an%20algorithm%20to%20perform%20tasks%20by%20showing%20it%20lots%20of%20examples%20rather%20than%20by%20providing%20a%20series%20of%20rigidly%20predefined%20steps.))
