@@ -4,10 +4,13 @@ Basically, a library of machine-readable information that you can use to train y
 AI model training goes something like this:
 1. You start with human-readable information. These are called datasets. Datasets can be comprised of collections of sentences, images, etc.
 2. We transform that human-readable information into machine-readable information; this allows your AI model to ingest and learn the content. **Embeddings** are what we call datasets that have been changed into machine-readable format.
-> Why do we need the embeddings? Embeddings allow the machine to appropriately weight different factors since these factors are objectively read as numbers.
+> 2b. Why do we need the embeddings? Embeddings allow the machine to appropriately weight different factors since these factors are objectively read as numbers.
 3. Now that you have embeddings, your AI can intake the information and learn it.
 4. And now that your AI has learned the information, it can return it to you in a human-readable format.
 
+# Why would this be useful to my company?
+
+# Who in my company is going to use this?
 
 # Glossary and Definitions
 ### What are embeddings?
