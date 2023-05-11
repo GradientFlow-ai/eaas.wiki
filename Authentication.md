@@ -16,3 +16,5 @@ I used Supabase/ourDB/settings/database/connection string, nodejs, and gave it o
 `. In production, we set it with Terraform.
 
 This connection string may not be correct for security. At any rate that is all there is to it.
+
+You will know there is something wrong if after you click login, the provider screen keeps showing up, with a black background.
